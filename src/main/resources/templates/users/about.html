@@ -1,10 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org">
 <body>
-$END$
+<div th:replace="~{layout :: layout(~{::content})}">
+    <div th:fragment="content" class="col-lg-8 mx-auto">
+        <h3>Об авторе</h3>
+        <p class="lead">Ефимова Анастасия Александровна</p>
+        <p>Студентка группы ДПИ23-1 Финансового университета при Правительстве РФ.</p>
+
+        <h5>Контакты</h5>
+        <ul>
+            <li>Телефон: +7 952 290 87 84</li>
+            <li>Telegram: <a href="https://t.me/A_A_Efimova">@A_A_Efimova</a></li>
+            <li>GitHub: <a href="https://github.com/nastyamahnevitch" target="_blank" rel="noopener">github.com/nastyamahnevitch</a></li>
+        </ul>
+
+        <h5>Опыт и технологии</h5>
+        <p>Работала со стеком Spring Boot, Spring Security, PostgreSQL, Thymeleaf и Bootstrap: настройка REST-контроллеров, валидации форм, ролевой модели доступа и сборки приложения при помощи Maven.</p>
+
+        <h5>Сроки проекта</h5>
+        <p>Начало работ: 12 ноября 2025 года. Завершение учебного проекта: 18 декабря 2025 года.</p>
+    </div>
+</div>
 </body>
 </html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:replace="~{layout :: layout(~{::content})}">
+    <div th:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3>Карточки документов</h3>
+            <a class="btn btn-sm btn-primary" th:href="@{/cards/create}" th:if="${#authorization.expression('hasAnyRole(''ADMIN'',''ARCHIVIST'')')}">Новая карточка</a>
+        </div>
+        <form class="row g-2 mb-3" method="get">
+            <div class="col-md-3">
+                <input class="form-control" type="search" name="incoming" placeholder="Входящий номер" th:value="${incoming}">
+            </div>
+            <div class="col-md-3">
+                <input class="form-control" type="search" name="status" placeholder="Статус" th:value="${status}">
+            </div>
+            <div class="col-md-2">
+                <input class="form-control" type="date" name="from" th:value="${from}">
+            </div>
+            <div class="col-md-2">
+                <input class="form-control" type="date" name="to" th:value="${to}">
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-outline-primary" type="submit">Фильтр</button>
+            </div>
+        </form>
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead><tr><th>Входящий №</th><th>Регистрация</th><th>Страниц</th><th>Статус</th><th>Дело</th><th>Документ</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="card : ${cards}">
+                    <td th:text="${card.incomingNumber}"></td>
+                    <td th:text="${card.registrationDate}"></td>
+                    <td th:text="${card.pagesCount}"></td>
+                    <td th:text="${card.status}"></td>
+                    <td><a th:href="@{'/case-files/' + ${card.caseFile.id}}" th:text="${card.caseFile.caseNumber + ' / ' + card.caseFile.title}"></a></td>
+                    <td th:text="${card.document.sender + ' / ' + card.document.docType}"></td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary" th:href="@{'/cards/' + ${card.id}}">Открыть</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:replace="~{fragments/pagination :: pager(page=${cards}, baseUri=@{/cards})}"></div>
+    </div>
+</div>
+</body>
+</html>

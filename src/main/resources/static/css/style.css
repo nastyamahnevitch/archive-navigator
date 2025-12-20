@@ -1,0 +1,25 @@
+body {
+    background-color: #f5f7fb;
+}
+
+.navbar-brand, .nav-link, h3, h4, h5 {
+    letter-spacing: 0.2px;
+}
+
+.btn-primary {
+    background-color: #1f62b5;
+    border-color: #1f62b5;
+}
+
+.btn-outline-primary {
+    color: #1f62b5;
+    border-color: #1f62b5;
+}
+
+.table thead {
+    background: #e9f0fb;
+}
+
+.card {
+    border: 1px solid #e0e6f0;
+}

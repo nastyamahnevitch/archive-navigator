@@ -1,10 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org">
 <body>
-$END$
+<div th:fragment="pager(page, baseUri)">
+    <nav th:if="${page.totalPages} > 1"
+         th:with="requestUri=${baseUri != null ? baseUri : (#httpServletRequest != null ? #httpServletRequest.requestURI : '/')},
+                  searchQuery=${param.q}, sortParam=${param.sort},
+                  incomingParam=${param.incoming}, statusParam=${param.status},
+                  fromDate=${param.from}, toDate=${param.to}">
+        <ul class="pagination">
+            <li class="page-item" th:classappend="${page.first}? 'disabled'">
+                <a class="page-link"
+                   th:href="@{${requestUri}(page=${page.number-1}, q=${searchQuery}, sort=${sortParam}, incoming=${incomingParam}, status=${statusParam}, from=${fromDate}, to=${toDate})}">Назад</a>
+            </li>
+            <li class="page-item disabled"><span class="page-link" th:text="${page.number + 1} + ' / ' + ${page.totalPages}"></span></li>
+            <li class="page-item" th:classappend="${page.last}? 'disabled'">
+                <a class="page-link"
+                   th:href="@{${requestUri}(page=${page.number+1}, q=${searchQuery}, sort=${sortParam}, incoming=${incomingParam}, status=${statusParam}, from=${fromDate}, to=${toDate})}">Вперед</a>
+            </li>
+        </ul>
+    </nav>
+</div>
 </body>
 </html>

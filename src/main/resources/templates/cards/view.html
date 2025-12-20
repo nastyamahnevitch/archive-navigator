@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:replace="~{layout :: layout(~{::content})}">
+    <div th:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 th:text="'Карточка № ' + ${card.incomingNumber}"></h3>
+            <div>
+                <a class="btn btn-outline-primary btn-sm" th:href="@{'/cards/' + ${card.id} + '/edit'}" th:if="${#authorization.expression('hasAnyRole(''ADMIN'',''ARCHIVIST'')')}">Редактировать</a>
+                <form th:action="@{'/cards/' + ${card.id} + '/delete'}" method="post" class="d-inline" th:if="${#authorization.expression('hasAnyRole(''ADMIN'',''ARCHIVIST'')')}">
+                    <button class="btn btn-danger btn-sm" onclick="return confirm('Удалить карточку?')">Удалить</button>
+                </form>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <h5>Общие сведения</h5>
+                <dl class="row">
+                    <dt class="col-sm-5">Входящий номер</dt><dd class="col-sm-7" th:text="${card.incomingNumber}"></dd>
+                    <dt class="col-sm-5">Дата регистрации</dt><dd class="col-sm-7" th:text="${card.registrationDate}"></dd>
+                    <dt class="col-sm-5">Количество листов</dt><dd class="col-sm-7" th:text="${card.pagesCount}"></dd>
+                    <dt class="col-sm-5">Статус</dt><dd class="col-sm-7" th:text="${card.status}"></dd>
+                    <dt class="col-sm-5">Дело</dt><dd class="col-sm-7"><a th:href="@{'/case-files/' + ${card.caseFile.id}}" th:text="${card.caseFile.caseNumber + ' / ' + card.caseFile.title}"></a></dd>
+                </dl>
+            </div>
+            <div class="col-md-6">
+                <h5>Документ</h5>
+                <dl class="row">
+                    <dt class="col-sm-5">Отправитель</dt><dd class="col-sm-7" th:text="${card.document.sender}"></dd>
+                    <dt class="col-sm-5">Тип</dt><dd class="col-sm-7" th:text="${card.document.docType}"></dd>
+                    <dt class="col-sm-5">Тема</dt><dd class="col-sm-7" th:text="${card.document.subject}"></dd>
+                    <dt class="col-sm-5">Дата</dt><dd class="col-sm-7" th:text="${card.document.documentDate}"></dd>
+                    <dt class="col-sm-5">Исходящий номер</dt><dd class="col-sm-7" th:text="${card.document.outgoingNumber}"></dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

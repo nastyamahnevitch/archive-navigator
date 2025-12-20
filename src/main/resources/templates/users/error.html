@@ -1,10 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org">
 <body>
-$END$
+<div th:replace="~{layout :: layout(~{::content})}">
+    <div th:fragment="content">
+        <div class="text-center py-5">
+            <h2 class="text-danger">Произошла ошибка</h2>
+            <p th:text="${message} ?: 'Что-то пошло не так. Попробуйте позже.'"></p>
+            <a class="btn btn-primary" th:href="@{/}">На главную</a>
+        </div>
+    </div>
+</div>
 </body>
 </html>

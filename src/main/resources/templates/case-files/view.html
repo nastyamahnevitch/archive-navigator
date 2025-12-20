@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:replace="~{layout :: layout(~{::content})}">
+    <div th:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 th:text="${caseFile.organization} + ' — ' + ${caseFile.title}"></h3>
+            <div>
+                <a class="btn btn-outline-primary btn-sm" th:href="@{'/case-files/' + ${caseFile.id} + '/edit'}" th:if="${#authorization.expression('hasAnyRole(''ADMIN'',''ARCHIVIST'')')}">Редактировать</a>
+                <form th:action="@{'/case-files/' + ${caseFile.id} + '/delete'}" method="post" class="d-inline" th:if="${#authorization.expression('hasAnyRole(''ADMIN'',''ARCHIVIST'')')}">
+                    <button class="btn btn-danger btn-sm" onclick="return confirm('Удалить дело?')">Удалить</button>
+                </form>
+            </div>
+        </div>
+        <dl class="row">
+            <dt class="col-sm-3">Номер дела</dt><dd class="col-sm-9" th:text="${caseFile.caseNumber}"></dd>
+            <dt class="col-sm-3">Даты</dt><dd class="col-sm-9" th:text="${caseFile.startDate} + ' — ' + ${caseFile.endDate}"></dd>
+            <dt class="col-sm-3">Место хранения</dt><dd class="col-sm-9" th:text="${caseFile.storageLocation}"></dd>
+            <dt class="col-sm-3">Карточек</dt><dd class="col-sm-9" th:text="${#lists.size(caseFile.documentCards)}"></dd>
+        </dl>
+        <h5 class="mt-4">Карточки в деле</h5>
+        <table class="table table-striped">
+            <thead><tr><th>Входящий №</th><th>Регистрация</th><th>Статус</th><th>Документ</th></tr></thead>
+            <tbody>
+            <tr th:each="card : ${caseFile.documentCards}">
+                <td th:text="${card.incomingNumber}"></td>
+                <td th:text="${card.registrationDate}"></td>
+                <td th:text="${card.status}"></td>
+                <td><a th:href="@{'/cards/' + ${card.id}}" th:text="${card.document.sender}"></a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

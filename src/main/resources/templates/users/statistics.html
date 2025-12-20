@@ -1,10 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org">
 <body>
-$END$
+<div th:replace="~{layout :: layout(~{::content})}">
+    <div th:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3>Статистика по отправителям</h3>
+        </div>
+        <p class="text-muted">Количество документов по отправителю.</p>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <canvas id="senderChart" height="120"></canvas>
+            </div>
+        </div>
+        <div th:if="${#lists.isEmpty(senderStats)}" class="alert alert-info mt-3">Нет данных для отображения.</div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script th:inline="javascript">
+    const stats = /*[[${senderStats}]]*/ [];
+    const labels = stats.map(s => s.sender);
+    const counts = stats.map(s => s.count);
+    const backgroundColors = labels.map((_, index) => {
+        const hue = Math.round((index / Math.max(labels.length, 1)) * 360);
+        return `hsl(${hue}, 70%, 60%)`;
+    });
+
+    const borderColors = labels.map((_, index) => {
+        const hue = Math.round((index / Math.max(labels.length, 1)) * 360);
+        return `hsl(${hue}, 70%, 45%)`;
+    });
+
+    if (stats.length > 0) {
+        const ctx = document.getElementById('senderChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Документов',
+                    data: counts,
+                    backgroundColor: backgroundColors,
+                    borderColor: borderColors,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true, ticks: { precision: 0 } }
+                }
+            }
+        });
+    }
+</script>
 </body>
 </html>

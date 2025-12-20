@@ -1,10 +1,78 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org">
 <body>
-$END$
+<div th:replace="~{layout :: layout(~{::content})}">
+    <div th:fragment="content" class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title" th:text="${card.id} != null ? 'Редактирование карточки' : 'Новая карточка'"></h4>
+                    <form th:action="${card.id} != null ? @{'/cards/' + ${card.id}} : @{/cards}" method="post" th:object="${card}">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Входящий номер</label>
+                                <input type="text" class="form-control" th:field="*{incomingNumber}" required>
+                                <div class="text-danger" th:errors="*{incomingNumber}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Дата регистрации</label>
+                                <input type="date" class="form-control" th:field="*{registrationDate}" required>
+                                <div class="text-danger" th:errors="*{registrationDate}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Страниц</label>
+                                <input type="number" min="1" class="form-control" th:field="*{pagesCount}">
+                                <div class="text-danger" th:errors="*{pagesCount}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Статус</label>
+                                <input type="text" class="form-control" th:field="*{status}" required>
+                                <div class="text-danger" th:errors="*{status}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Дело</label>
+                                <select class="form-select" th:field="*{caseFileId}" required>
+                                    <option th:each="c : ${cases}" th:value="${c.id}" th:text="${c.organization + ' — ' + c.caseNumber}"></option>
+                                </select>
+                                <div class="text-danger" th:errors="*{caseFileId}"></div>
+                            </div>
+                        </div>
+                        <hr>
+                        <h5>Документ</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Отправитель</label>
+                                <input type="text" class="form-control" th:field="*{document.sender}" required>
+                                <div class="text-danger" th:errors="*{document.sender}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Тип документа</label>
+                                <input type="text" class="form-control" th:field="*{document.docType}" required>
+                                <div class="text-danger" th:errors="*{document.docType}"></div>
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label">Тема</label>
+                                <input type="text" class="form-control" th:field="*{document.subject}" required>
+                                <div class="text-danger" th:errors="*{document.subject}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Дата документа</label>
+                                <input type="date" class="form-control" th:field="*{document.documentDate}">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Исходящий номер</label>
+                                <input type="text" class="form-control" th:field="*{document.outgoingNumber}">
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-4">
+                            <a class="btn btn-outline-secondary" th:href="@{/cards}">Отмена</a>
+                            <button class="btn btn-primary" type="submit">Сохранить</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>

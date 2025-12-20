@@ -1,4 +1,7 @@
-package ru.fa.archivenavigator.exception;
+package ru.fa.archivenavigator.entity;
 
-public @interface Role {
+public enum Role {
+    ADMIN,
+    ARCHIVIST,
+    USER
 }

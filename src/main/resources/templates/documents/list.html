@@ -1,10 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org">
 <body>
-$END$
+<div th:replace="~{layout :: layout(~{::content})}">
+    <div th:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3>Документы</h3>
+            <a class="btn btn-sm btn-primary" th:href="@{/documents/create}" th:if="${#authorization.expression('hasAnyRole(''ADMIN'',''ARCHIVIST'')')}">Новый документ</a>
+        </div>
+        <form class="row g-2 mb-3" method="get">
+            <div class="col-md-5">
+                <input class="form-control" type="search" name="q" placeholder="Поиск по отправителю, типу, теме"
+                       th:value="${query}">
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" name="sort" th:value="${sort}">
+                    <option value="sender">Отправитель</option>
+                    <option value="docType">Тип</option>
+                    <option value="subject">Тема</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-outline-primary" type="submit">Искать</button>
+            </div>
+        </form>
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                <tr><th>Отправитель</th><th>Тип</th><th>Тема</th><th>Дата</th><th>Исх. номер</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="doc : ${documents}">
+                    <td th:text="${doc.sender}"></td>
+                    <td th:text="${doc.docType}"></td>
+                    <td th:text="${doc.subject}"></td>
+                    <td th:text="${doc.documentDate}"></td>
+                    <td th:text="${doc.outgoingNumber}"></td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary" th:href="@{'/documents/' + ${doc.id} + '/edit'}" th:if="${#authorization.expression('hasAnyRole(''ADMIN'',''ARCHIVIST'')')}">Редактировать</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:replace="~{fragments/pagination :: pager(page=${documents}, baseUri=@{/documents})}"></div>
+    </div>
+</div>
 </body>
 </html>

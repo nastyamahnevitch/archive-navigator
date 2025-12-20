@@ -1,4 +1,4 @@
-package archivenavigator.controller;
+package ru.fa.archivenavigator.controller;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

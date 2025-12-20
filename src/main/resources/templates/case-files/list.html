@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<div th:replace="~{layout :: layout(~{::content})}">
+    <div th:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3>Дела</h3>
+            <div>
+                <a class="btn btn-sm btn-primary" th:href="@{/case-files/create}" sec:authorize="hasAnyRole('ADMIN','ARCHIVIST')">Новое дело</a>
+            </div>
+        </div>
+        <form class="row g-2 mb-3" method="get">
+            <div class="col-md-4">
+                <input class="form-control" type="search" name="q" placeholder="Поиск по организации, названию или номеру"
+                       th:value="${query}">
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" name="sort" th:value="${sort}">
+                    <option value="organization">Организация</option>
+                    <option value="caseNumber">Номер дела</option>
+                    <option value="title">Название</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-outline-primary" type="submit">Искать</button>
+            </div>
+        </form>
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                <tr>
+                    <th>Организация</th>
+                    <th>Название</th>
+                    <th>Номер</th>
+                    <th>Начало</th>
+                    <th>Окончание</th>
+                    <th>Хранение</th>
+                    <th>Карточек</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="caseFile : ${caseFiles}">
+                    <td th:text="${caseFile.organization}"></td>
+                    <td th:text="${caseFile.title}"></td>
+                    <td th:text="${caseFile.caseNumber}"></td>
+                    <td th:text="${caseFile.startDate}"></td>
+                    <td th:text="${caseFile.endDate}"></td>
+                    <td th:text="${caseFile.storageLocation}"></td>
+                    <td th:text="${#lists.size(caseFile.documentCards)}"></td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary" th:href="@{'/case-files/' + ${caseFile.id}}">Открыть</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:replace="~{fragments/pagination :: pager(page=${caseFiles}, baseUri=@{/case-files})}"></div>
+    </div>
+</div>
+</body>
+</html>
