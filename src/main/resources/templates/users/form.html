@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:replace="~{layout :: layout(~{::content})}">
+    <div th:fragment="content" class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title">Создание пользователя</h4>
+                    <form th:action="@{/users}" method="post" th:object="${user}">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Фамилия</label>
+                                <input type="text" class="form-control" th:field="*{lastName}" required>
+                                <div class="text-danger" th:errors="*{lastName}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Имя</label>
+                                <input type="text" class="form-control" th:field="*{firstName}" required>
+                                <div class="text-danger" th:errors="*{firstName}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Отчество</label>
+                                <input type="text" class="form-control" th:field="*{middleName}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Телефон</label>
+                                <input type="text" class="form-control" th:field="*{phone}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" th:field="*{email}" required>
+                                <div class="text-danger" th:errors="*{email}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Пароль</label>
+                                <input type="password" class="form-control" th:field="*{password}" required>
+                                <div class="text-danger" th:errors="*{password}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Роль</label>
+                                <select class="form-select" name="role" required>
+                                    <option th:each="r : ${roles}" th:value="${r}" th:text="${r}"></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-4">
+                            <a class="btn btn-outline-secondary" th:href="@{/users}">Отмена</a>
+                            <button class="btn btn-primary" type="submit">Сохранить</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
