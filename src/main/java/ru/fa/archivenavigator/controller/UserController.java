@@ -54,16 +54,13 @@ public class UserController {
     @GetMapping("/{id}/edit")
     public String edit(@PathVariable UUID id, Model model) {
         User user = userService.get(id);
-
         UserRegistrationDto dto = new UserRegistrationDto();
         dto.setFirstName(user.getFirstName());
         dto.setLastName(user.getLastName());
         dto.setMiddleName(user.getMiddleName());
         dto.setPhone(user.getPhone());
         dto.setEmail(user.getEmail());
-
         model.addAttribute("user", dto);
-        model.addAttribute("userId", id);
         model.addAttribute("roles", Role.values());
         model.addAttribute("selectedRole", user.getRole());
         model.addAttribute("enabled", user.isEnabled());
