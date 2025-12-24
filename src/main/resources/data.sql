@@ -32,7 +32,7 @@ MERGE INTO case_files (id, organization, title, case_number, start_date, end_dat
 MERGE INTO case_files (id, organization, title, case_number, start_date, end_date, storage_location, created_at, updated_at) KEY(id) VALUES
     ('20000000-0000-0000-0000-000000000005','МИД','Договоры о сотрудничестве','MD-05','2021-02-10','2021-06-20','Фонд 3, опись 1',now(),now());
 MERGE INTO case_files (id, organization, title, case_number, start_date, end_date, storage_location, created_at, updated_at) KEY(id) VALUES
-    ('20000000-0000-0000-0000-000000000006','МИД','Переписка с посольствами','MD-06','2021-07-01','2021-09-15','Фонд 3, опись 2',now(),now());
+    ('20000000-0000-0000-0000-000000000006','МИД','Ноты','MD-06','2021-07-01','2021-09-15','Фонд 3, опись 2',now(),now());
 MERGE INTO case_files (id, organization, title, case_number, start_date, end_date, storage_location, created_at, updated_at) KEY(id) VALUES
     ('20000000-0000-0000-0000-000000000007','Росархив','Оцифровка фондов','RA-10','2020-03-01','2020-08-30','Фонд 4, опись 1',now(),now());
 MERGE INTO case_files (id, organization, title, case_number, start_date, end_date, storage_location, created_at, updated_at) KEY(id) VALUES
