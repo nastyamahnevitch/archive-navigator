@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:replace="~{layout :: layout(~{::content})}">
+    <div th:fragment="content" class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title" th:text="${caseFile.id} != null ? 'Редактирование дела' : 'Новое дело'"></h4>
+                    <form th:action="${caseFile.id} != null ? @{'/case-files/' + ${caseFile.id}} : @{/case-files}" method="post" th:object="${caseFile}">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Организация</label>
+                                <input type="text" class="form-control" th:field="*{organization}" required>
+                                <div class="text-danger" th:errors="*{organization}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Название дела</label>
+                                <input type="text" class="form-control" th:field="*{title}" required>
+                                <div class="text-danger" th:errors="*{title}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Номер дела</label>
+                                <input type="text" class="form-control" th:field="*{caseNumber}" required>
+                                <div class="text-danger" th:errors="*{caseNumber}"></div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Дата начала</label>
+                                <input type="date" class="form-control" th:field="*{startDate}">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Дата окончания</label>
+                                <input type="date" class="form-control" th:field="*{endDate}">
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label">Место хранения</label>
+                                <input type="text" class="form-control" th:field="*{storageLocation}">
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-4">
+                            <a class="btn btn-outline-secondary" th:href="@{/case-files}">Отмена</a>
+                            <button class="btn btn-primary" type="submit">Сохранить</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
